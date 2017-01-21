@@ -4,7 +4,7 @@ I had a project where I had three arduinos acting as sensors and a Raspberry Pi 
 
 So the basic way my setup works is as follows:
 
-
+![arduino and raspberry pi over RS485](https://github.com/marplaa/SerialBus/blob/master/docs/images/setup01.png?raw=true)
 
 1. a script on the Raspberry Pi (master) sends a request to a slave (arduino), e.g. get the current sensor reading
 2. the slave (arduino) returns the sensor value
