@@ -6,8 +6,8 @@ I had a project where I had three arduinos acting as sensors and a Raspberry Pi 
 ## implemented:
 * one master - up to 31 slaves
 * error detection with XOR checksum
-* paket orianted communication
-* max paket size is 60 byte (arduino serial buffer is 64 byte standard)
+* packet orianted communication
+* max packet size is 60 byte (arduino serial buffer is 64 byte standard)
 
 ## not implemented yet:
 * until now, nothing happens if a transmission error is detected other than that the message is discarded. The master script must handle that situation by setting a timeout and repeat the request. 
