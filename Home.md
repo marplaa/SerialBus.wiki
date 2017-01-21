@@ -18,7 +18,7 @@ So the basic way my setup works is as follows:
 ![arduino and raspberry pi over RS485](https://github.com/marplaa/SerialBus/blob/master/docs/images/setup01.png?raw=true)
 
 * the **RS485 <-> USB bridge**, which is essentially an arduino that forwards data from the USB-Uart to a software serial port and vice versa and handles the "send enable" pin(s) of the MAX485.
-* the three arduino pro minis in the example above ar the slaves, which use the SerialBus Arduino library.
+* the three arduino pro minis in the example above are the slaves, which use the SerialBus Arduino library.
 * for the wiring between the four MAX485 is used a standard CAT5 network cable, where I used two cable wires for the power supply and two for the MAX485 pins A and B. 
 
 The communication between the Raspberry Pi and the three arduinos works like this:
