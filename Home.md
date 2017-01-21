@@ -25,3 +25,7 @@ The communication between the Raspberry Pi and the three arduinos works like thi
 
 1. a script on the Raspberry Pi (master) sends a request with the corresponding slave address to the RS485 <-> USB bridge, which forwards the data 1:1 to the bus. The request includes the permission for the slave to respond.
 2. all three arduinos receive the request, but only the slave with the matching address reacts. The arduino interprets the request and sends the answer over the bus to the RS485 bridge, which forwards it to the script on the Pi.
+
+# SerialBus packet structure:
+
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/serialbus_packet.PNG?raw=true)
