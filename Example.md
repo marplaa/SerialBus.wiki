@@ -4,7 +4,7 @@ Here is a minimal example using an arduino pro mini, arduino nano and a computer
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/serialbus_test_promini_nano.png?raw=true)
 
-Arduino test code for the slave:
+Arduino test sketch for the slave:
 
 ```C++
 #include "SerialBus.h"
@@ -44,3 +44,54 @@ void new_message(byte msg[], int len) {
   bus.sendData(msg, len);
 }
 ```
+
+Arduino sketch for the RS485 <-> USB bridge:
+
+```C++
+#include <AltSoftSerial.h>
+
+#include <AltSoftSerial.h>
+
+AltSoftSerial mySerial; // RX, TX
+
+char serialNum[] = "ABCD\n";
+
+void setup() {
+  // Open serial communications and wait for port to open:
+  Serial.begin(19200);
+  pinMode(11, OUTPUT);
+  digitalWrite(11, LOW);
+  while (!Serial) {
+    ; // wait for serial port to connect. Needed for native USB port only
+  }
+
+  // set the data rate for the SoftwareSerial port
+  mySerial.begin(19200);
+
+  boolean rdy = false;
+  char command[4];
+
+  while (!Serial.available()) {
+  }
+  delay(100);
+
+  Serial.print(serialNum);
+
+}
+
+void loop() { // run over and over
+  if (mySerial.available()) {
+    Serial.write(mySerial.read());
+  }
+  if (Serial.available()) {
+    digitalWrite(11, HIGH);
+    while (Serial.available()) {
+      mySerial.write(Serial.read());
+    }
+    mySerial.flush();
+    digitalWrite(11, LOW);
+  }
+}
+```
+
+Python USB <-> TCP bridge script:
