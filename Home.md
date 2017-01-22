@@ -51,11 +51,18 @@ So all in all there is an overhead of 5 bytes for each packet.
 
 A packet from the master to a slave with address 7 and the message "A":
 
-![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_packet_01.png?raw=true)
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_01.png?raw=true)
 
+The slave has no permission to send, so that's it.
 
+A packet from the master to a slave with address 7 and the message "A" AND permission to send:
 
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_02.png?raw=true)
 
+The slave has the permission to send one packet:
+The slave with address 7 sends "B" to the master without an acknowledgement request:
+
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_slave_packet_03.png?raw=true)
 
 
 
