@@ -39,9 +39,9 @@ Each packet starts with a 4 byte long header.
 
 * The first byte is 255 (0b11111111) and signalizes the packet start.
 * The second byte is split into 3 flag bits and 5 address bits.
-    * The first bit signalises if the packet comes from the master, i.e. every slave could be the recipent. If the bit is 0, no slave needs to listen, because the packet comes from another slave and is directed to the master.
+    * The first bit signalises whether the packet comes from the master, i.e. every slave could be the recipent. If the bit is 0, no slave needs to listen, because the packet comes from another slave and is directed to the master.
     * The second bit signalises that the packet is an acknowledgement when coming from the master, or, if coming from a slave, a request for the master to acknowledge this packet.
-    * The third bit, when coming from the master, gives the slave the permission for one packet to send. When the packet comes from a slave, it signals that the message is longer than 55 bytes and one or more packets need to be send after that.
+    * The third bit, if coming from the master, gives the slave the permission for one packet to send. If the packet is coming from a slave, it signals that the message is longer than 55 bytes and one or more packets need to be sent after that.
     * The last 5 bits of the second header byte is the slave address, ranging from 1 to 31. The address 0 is reserved for a (not yet implemented) broadcast, for example to submit a current timestamp to all slaves at once.
 * The third header byte is for now also 255 (0b11111111). Later it should be used to numerate the messages and tell into how many packets a message is split.
 * The fourth header byte is the message length in this packet. Since the max packet size is 60 bytes, we need 6 bits (2^6 = 64) for the length. The first and last bit of the byte are always "1", so that the actual length is `(that_byte & 01111110) >> 1`. The message size includes the one byte XOR checksum, but not the 4 header bytes. So possible values are 0 for an acknoledgement or permission_to_send, to up to 56 for 55 bytes of actual message and the 1 byte checksum. 
