@@ -29,3 +29,7 @@ The communication between the Raspberry Pi and the three arduinos works like thi
 # SerialBus packet structure:
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/serialbus_packet.PNG?raw=true)
+
+## Packet header
+
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/serialbus_header.PNG?raw=true)
