@@ -51,6 +51,8 @@ So all in all there is an overhead of 5 bytes for each packet.
 
 A packet from the master to a slave with address 7 and the message "A":
 
+![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_packet_01.png?raw=true)
+
 
 
 
