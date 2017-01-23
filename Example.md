@@ -97,9 +97,9 @@ void loop() { // run over and over
 Python "echo" test script:
 
 ```python
-from SerialBusTCP import SerialBusTCP
+from SerialBus import SerialBus
 
-serialbus = SerialBusTCP(host="localhost", port=6964)
+serialbus = SerialBus(baud = 19200, serialnum="ABCD")
 
 while True:
 
@@ -109,5 +109,6 @@ while True:
     for char in answer:
         answer_str += (chr(char))
     print(answer_str)
+
 
 ```
