@@ -22,13 +22,13 @@ So all in all there is an overhead of 5 bytes for each packet.
 
 ## Example packets
 
-A packet from the master to a slave with address 7 and the message "A":
+A **message**: A packet from the master to a slave with address 7 and the message "A":
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_01.png?raw=true)
 
 The slave has no permission to send, so that's it.
 
-A packet from the master to a slave with address 7 and the message "A" AND permission to send:
+A **request**: A packet from the master to a slave with address 7 and the message "A" AND permission to send:
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_02.png?raw=true)
 
@@ -41,7 +41,7 @@ If you need to know if the master got the data, for instance if you want to rese
 
 Example:
 
-The master requests a certain value of which the slave wants to be shure that the master received it. The slave returns that value when recieving an "A". Heres the master's request for that value:
+The master requests a certain value of which the slave wants to be shure that the master received it. The slave returns that value when receiving an "A". Heres the master's request for that value:
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_03.png?raw=true)
 
