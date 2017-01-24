@@ -50,9 +50,7 @@ Arduino sketch for the RS485 <-> USB bridge:
 ```C++
 #include <AltSoftSerial.h>
 
-#include <AltSoftSerial.h>
-
-AltSoftSerial mySerial; // RX, TX
+AltSoftSerial mySerial;
 
 char serialNum[] = "ABCD\n";
 
@@ -68,15 +66,18 @@ void setup() {
   // set the data rate for the SoftwareSerial port
   mySerial.begin(19200);
 
-  boolean rdy = false;
-  char command[4];
+  boolean ready = false;
+  String input_str = "";
 
-  while (!Serial.available()) {
+  while (!ready) {
+    input_str = Serial.readStringUntil('\n');
+    if (input_str.endsWith("identify")) {
+      ready = true;
+    }
   }
   delay(100);
 
   Serial.print(serialNum);
-
 }
 
 void loop() { // run over and over
@@ -109,6 +110,4 @@ while True:
     for char in answer:
         answer_str += (chr(char))
     print(answer_str)
-
-
 ```
