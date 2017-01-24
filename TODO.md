@@ -1,4 +1,5 @@
 * comment code
+* error handling!!!
 * license headers
 * rename methods (sendData to sendMessage or something)
 * general optimization
