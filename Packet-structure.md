@@ -62,8 +62,10 @@ A possible implementation for this could be:
 */
 void new_message(byte msg[], int len) {
   if (msg[0] == 'A') {
-    if (bus.sendDataAckWait("B", 1)) {
+    byte msg_out[] = "B";
+    if (bus.sendDataAckWait(msg_out, 1, 1000) > 0) {
       // packet was acked by master
+      digitalWrite(13, HIGH);
     } else {
       // packet was not acked in time
     }
