@@ -14,7 +14,7 @@ Arduino test sketch for the slave (to be loaded onto the left Arduino, in this c
 const byte myAddress = 10;
 
 // The pin connected to DE and RE of the MAX485
-int max485Pin = 2;
+const int max485Pin = 2;
 
 // Declaration before usage!
 void new_message(byte msg[], int len);
@@ -115,7 +115,7 @@ while True:
 
 ## Explaination:
 
-Python script:
+### Python script:
 
 ```python
 serialbus = SerialBus(baud = 19200, serialnum="ABCD")
@@ -135,3 +135,44 @@ for char in answer:
     print(answer_str)
 ```
 `answer` is the slaves answer as a list of bytes. The for-loop puts it into a string and prints it to the screen.
+
+### Arduino echo sketch:
+
+```c++
+// The pin connected to DE and RE of the MAX485
+const int max485Pin = 2;
+```
+You have to tell the MAX485 when you want to send something by pulling two pins on it high. The max485Pin (here D2) is connected to this two pins on the MAX485.
+
+```c++
+void new_message(byte msg[], int len);
+```
+You must declare your callback function that is called when a new message is received before you use it in the next line:
+
+```c++
+SerialBus bus(&Serial, 19200, myAddress, new_message, max485Pin);
+```
+`&Serial` is the serial port on which the MAX485 is connected to. The smaller Arduinos only have one hardware serial port anyway, so there is nothing to choose. If using the Arduino Mega for example you also could use `&Serial1`, `&Serial2` or `&Serial3`.
+
+So you pass the serial port, the slaves address (1 to 32), the callback function that is called when a new message is received and the "send enable" pin to the SerialBus constructor.
+
+```c++
+if (Serial.available()) {
+    bus.check();
+}
+```
+or
+```c++
+if (Serial.available() || bus.waiting()) {
+    bus.check();
+}
+```
+If something was received on the serial port, check if it's a message for this device and if so retrieve it and call the callback function, in this case `new_message`.
+
+```c++
+void new_message(byte msg[], int len) {
+  // just echo the message
+  bus.sendData(msg, len);
+}
+```
+If a message for this device was received, just send it back to the master.
