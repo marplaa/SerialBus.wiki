@@ -52,3 +52,23 @@ The slave receives this, has the permission to send and requests an ACK by setti
 The master acknowledges the last packet:
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_05.png?raw=true)
+
+A possible implementation for this could be:
+
+```c++
+/**
+   If a valid message is received,
+   the message and length of the message are passed to this method
+*/
+void new_message(byte msg[], int len) {
+  // just echo the message
+  if (msg[0] == 'A') {
+    if (bus.sendDataAckWait("B", 1)) {
+      // packet was acked by master
+    } else {
+      // packet was not acked in time
+    }
+  }
+}
+```
+
