@@ -61,7 +61,6 @@ A possible implementation for this could be:
    the message and length of the message are passed to this method
 */
 void new_message(byte msg[], int len) {
-  // just echo the message
   if (msg[0] == 'A') {
     if (bus.sendDataAckWait("B", 1)) {
       // packet was acked by master
