@@ -1,6 +1,7 @@
 * comment code
 * error handling!!!
 * license headers
+* add vid pid support in python library
 * rename methods (sendData to sendMessage or something)
 * general optimization
 * add possability to send more than one packet of 60 bytes to a slave
