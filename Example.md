@@ -1,3 +1,26 @@
+It is quite easy to use!
+
+Python code:
+
+```python
+>>> from SerialBus import SerialBus
+>>> bus = SerialBus(baud = 19200, serialnum = "ABCD")
+>>> bus.send_request_wait(10, bytes('?', 'ascii'), is_string = True)
+'Hello from slave number 10!'
+```
+
+Arduino code:
+
+```c++
+void new_message(byte msg[], int len) {
+  if (msg[0] == '?') {
+    byte msg_out[] = "Hello from slave number 10!";
+    bus.sendData(msg_out, sizeof(msg_out)-1);
+  }
+}
+```
+
+
 Here is a minimal example using an arduino pro mini, arduino nano and a computer running linux:
 
 # Breadboard setup:
