@@ -41,7 +41,7 @@ If you need to know if the master got the data, for instance if you want to rese
 
 Example:
 
-The master requests a certain value of which the slave wants to be shure that the master received it. The slave returns that value when receiving an "A". Heres the master's request for that value:
+The master requests a certain value of which the slave wants to be sure that the master received it. The slave returns that value when receiving an "A". Heres the master's request for that value:
 
 ![](https://github.com/marplaa/SerialBus/blob/master/docs/images/example_master_packet_03.png?raw=true)
 
